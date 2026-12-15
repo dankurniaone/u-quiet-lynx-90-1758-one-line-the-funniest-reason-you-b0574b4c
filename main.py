@@ -1,18 +1,18 @@
-"""Write the one-line late excuse to /output/entry.txt."""
-
 import os
 
 LINE = (
-    "I left at 8:03, but my elevator stopped at all 11 floors "
-    "collecting signatures on its petition to retire as stairs."
+    "A six-year-old stopped me at 8:12 to collect the 50 cents I owed "
+    "her lemonade stand; she takes no Venmo, no excuses, and no prisoners."
 )
 
 
-def main() -> None:
+def main():
     assert 1 <= len(LINE) <= 200
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    assert "\n" not in LINE and "  " not in LINE
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
